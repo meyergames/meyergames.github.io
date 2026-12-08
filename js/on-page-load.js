@@ -95,6 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
       rightArrow.classList.add('hidden');
   }
 
+  // --- LANGUAGE PREFERENCES ---
+  // Read URL parameters
+  const urlParams = new URLSearchParams(window.location.search);
+  // const font = urlParams.get('font') || 'sans-serif';
+  const language = urlParams.get('lang') || 'en';
+
   // --- MIDDLE COLUMN SCROLL LOGIC (Global) ---
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';

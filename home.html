@@ -94,7 +94,7 @@
              🎮️ Games <span style="color: var(--colour-darken-25)">(0)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-music" onclick="updateFilter()">
-             🎧️ Music <span style="color: var(--colour-darken-25)">(0)</span>
+             🎧️ Music <span style="color: var(--colour-darken-25)">(1)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-movies" onclick="updateFilter()">
              📽️ Movies <span style="color: var(--colour-darken-25)">(0)</span>
@@ -137,6 +137,50 @@
     </div>
 
     <column id="filterablesContainer">
+
+      <post class="filterable" id="cf-home-music">
+        <div class="postbar">
+          <h2 class="postbar-icon" onclick="toggleCollapse( this )">🎧</h2>
+          <p class="postbar-cat" onclick="toggleCollapse( this )">08/12/2026</p>
+          <h2 class="postbar-title" onclick="toggleCollapse( this )">Boris - flood</h2>
+          <div class="postbar-ctrls">
+            <img src="index_files/ui/collapse-open.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
+          </div>
+        </div>
+
+        <post-content style="display: block">
+          <hr>
+
+          <p align="center">
+            <br>
+            <iframe style="border: 0; width: 350px; height: 470px" src="https://bandcamp.com/EmbeddedPlayer/album=3776410888/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/transparent=true/" seamless><a href="https://boris.bandcamp.com/album/boris-performing-flood">Boris performing &quot;flood&quot; by Boris</a></iframe>
+          </p>
+
+          <br>
+          <hr>
+
+          <!-- <p><a href="posts/new-website.html">Read more...</a></p> -->
+          <post-half>
+            <!-- <tag-container>
+              <p style="vertical-align: bottom">
+                <button class="tag">
+                  📣 General
+                </button>
+              </p>
+            </tag-container> -->
+          </post-half>
+          <post-half>
+            <p align="right">
+              <img src="index_files/icon-064.png">
+              <br>
+              posted on 8 december 2026
+              <br>
+              💌 <a href="mailto:daniel@meyer.games?subject=Boris - flood">reply to this post</a>
+            </p>
+          </post-half>
+        </post-content>
+      </post>
 
       <post class="filterable" id="cf-home-food">
         <div class="postbar">

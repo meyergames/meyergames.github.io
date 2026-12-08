@@ -13,6 +13,7 @@ function updateFilter() {
     filterGroupA = []
     filterGroupB = []
     filterGroupC = []
+    filterGroupD = []
     for ( i = 0; i < cflists.length; i++ ) {
         chboxes = cflists[i].getElementsByTagName("input")
         
