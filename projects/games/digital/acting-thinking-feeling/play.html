@@ -161,6 +161,11 @@
         .then(response => response.text())
         .then(data => {
           document.getElementById('sidebar-right').innerHTML = data;
+          
+          const script = document.createElement('script');
+          script.src = 'https://status.cafe/current-status.js?name=meyergames';
+          script.defer = true;
+          document.getElementById('statuscafe-smalltext').appendChild(script);
       });
     </script>
     
