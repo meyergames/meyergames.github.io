@@ -889,3 +889,17 @@ nav, component {
   transition: 0.3s;
   font-size: 16px;
 }
+
+/*#statuscafe {
+    padding: .5em;
+    background-color: azure;
+    border: 1px solid midnightblue;
+}*/
+#statuscafe-username {
+    padding-bottom: 12px;
+    margin-bottom: .5em;
+}
+#statuscafe-content {
+    padding-left: 8px;
+    margin: 0 1em 0.5em 1em;
+}

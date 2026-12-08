@@ -160,15 +160,7 @@
           <br>
           <hr>
 
-          <!-- <p><a href="posts/new-website.html">Read more...</a></p> -->
           <post-half>
-            <!-- <tag-container>
-              <p style="vertical-align: bottom">
-                <button class="tag">
-                  📣 General
-                </button>
-              </p>
-            </tag-container> -->
           </post-half>
           <post-half>
             <p align="right">
@@ -589,6 +581,11 @@
         .then(response => response.text())
         .then(data => {
           document.getElementById('sidebar-right').innerHTML = data;
+
+          const script = document.createElement('script');
+          script.src = 'https://status.cafe/current-status.js?name=meyergames';
+          script.async = true;
+          document.getElementById('statuscafe-smalltext').appendChild(script);
       });
     </script>
 
