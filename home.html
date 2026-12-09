@@ -127,14 +127,14 @@
             </li> -->
             <b>Funny Ha Ha</b>
             <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-memes" onclick="updateFilter()">
-             🦖 Memes 
+             🦖 Pics 
             </li>
             <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-ramblings" onclick="updateFilter()">
              🗣️ Ramblings 
             </li>
-            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-ramblings" onclick="updateFilter()">
+            <!-- <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-ramblings" onclick="updateFilter()">
              🐈️ Cat pics 
-            </li>
+            </li> -->
           </ul>
         </post>
         <!-- <post>
@@ -149,6 +149,41 @@
     </div>
 
     <column id="filterablesContainer">
+      <post class="filterable" id="cf-home-progress">
+        <div class="postbar">
+          <h2 class="postbar-icon" onclick="toggleCollapse( this )">🔔</h2>
+          <p class="postbar-cat" onclick="toggleCollapse( this )">09/12/2026</p>
+          <h2 class="postbar-title" onclick="toggleCollapse( this )">Connect Four</h2>
+          <div class="postbar-ctrls">
+            <img src="index_files/ui/collapse-closed.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
+          </div>
+        </div>
+
+        <post-content style="display: none">
+          <hr><br>
+
+          <div align="center">
+            <img src="index_files/content/builder.png">
+            <p>Coming soon...</p>
+          </div>
+          <br>
+
+          <br><hr>
+
+          <post-half>
+          </post-half>
+          <post-half>
+            <p align="right">
+              <img src="index_files/icon-064.png">
+              <br>
+              posted on 9 december 2026
+              <br>
+              💌 <a href="mailto:daniel@meyer.games?subject=Connect Four">reply to this post</a>
+            </p>
+          </post-half>
+        </post-content>
+      </post>
 
       <post class="filterable" id="cf-home-music">
         <div class="postbar">
