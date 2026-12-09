@@ -20,9 +20,9 @@
     /*src: url('index_files/fonts/fs-hakumo-font/FsHakumoRegular-V49Ky.ttf');*/
 }
 
+/* WARM COLOURS */
 :root {
     --colour-bg: #d57269;
-    /*--colour-bg: #c0dfde; <-- cool cyan */
     --colour-title: #222034;
     --colour-text: #222034;
 
@@ -32,6 +32,9 @@
     --colour-item-text-title: #ff003f;
     --colour-item-text-desc: #ffffff;
     --colour-item-bg: #f2e4ba;
+
+    --colour-button: #d57269;
+    --colour-button-shadow: #6b3934;
 
     --colour-container-bg: #fbf5e3;
     --colour-container-border: #6b3934;
@@ -45,6 +48,35 @@
     --colour-darken-25: #00000044;
     --colour-darken-50: #00000088;
 }
+
+/* GRAY TONES */
+/*:root {
+    --colour-bg: #333333;
+    --colour-title: #222034;
+    --colour-text: #222034;
+
+    --colour-bg-alt: #b08760;
+    --colour-container-bg-alt: #b0c491;
+
+    --colour-item-text-title: #ff003f;
+    --colour-item-text-desc: #ffffff;
+    --colour-item-bg: #f2e4ba;
+
+    --colour-button: #d57269;
+    --colour-button-shadow: #6b3934;
+
+    --colour-container-bg: #fbf5e3;
+    --colour-container-border: #707070;
+
+    --colour-link-light: #fbf5e3;
+    --colour-link-dark: #d57269;
+
+    --colour-lighten-25: #ffffff44;
+    --colour-lighten-50: #ffffff88;
+    --colour-darken-10: #00000019;
+    --colour-darken-25: #00000044;
+    --colour-darken-50: #00000088;
+}*/
 
 
 
@@ -128,7 +160,7 @@ body.loaded {
     /*width: 9%;*/
     float: center;
     cursor: pointer;
-    background-color: var(--colour-bg);
+    background-color: var(--colour-button);
     font-family: FontBread;
     /*letter-spacing: 2px;*/
     color: var(--colour-item-text-desc);
@@ -136,7 +168,7 @@ body.loaded {
     padding: 12px;
     margin-bottom: 8px;
     border: none;
-    border-bottom: 8px solid var(--colour-container-border);
+    border-bottom: 8px solid var(--colour-button-shadow);
 }
 
 .custom-button-active {
@@ -576,7 +608,7 @@ li {
     /*float: left;*/
     /*height: 100%;*/
     font-size: 36px;
-    width: 90%;
+    width: 67%;
     cursor: pointer;
 }
 

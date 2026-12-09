@@ -13,23 +13,27 @@ function updateFilter() {
     filterGroupA = []
     filterGroupB = []
     filterGroupC = []
-    filterGroupD = []
-    for ( i = 0; i < cflists.length; i++ ) {
+    for (i = 0; i < cflists.length; i++) {
         chboxes = cflists[i].getElementsByTagName("input")
         
-        for ( j = 0; j < chboxes.length; j++ ) {
+        for (j = 0; j < chboxes.length; j++) {
             filter = chboxes[j].id
-            if ( chboxes[j].checked ) {
+            if (chboxes[j].checked) {
                 chboxName = chboxes[j].name
 
-                if ( chboxName == "contentFilterA" ) {
-                    filterGroupA.push( filter )
+                if (chboxName == "contentFilterA") {
+                    filterGroupA.push(filter)
                 }
-                else if ( chboxName == "contentFilterB" ) {
-                    filterGroupB.push( filter )
+                else if (chboxName == "contentFilterB") {
+                    filterGroupB.push(filter)
                 }
-                else if ( chboxName == "contentFilterC" ) {
-                    filterGroupC.push( filter )
+                else if (chboxName == "contentFilterC") {
+                    filterGroupC.push(filter)
+                }
+                else if (chboxName == "contentFilterDisabled") {
+                    filterGroupA.push(filter)
+                    filterGroupB.push(filter)
+                    filterGroupC.push(filter)
                 }
             }
         }
@@ -43,16 +47,16 @@ function applyFilter() {
     container = document.getElementById("filterablesContainer");
     filterables = container.getElementsByClassName("filterable");
 
-    for ( i = 0; i < filterables.length; i++ ) {
+    for (i = 0; i < filterables.length; i++) {
         var tile = filterables[i]
         var tile_ids = tile.id
 
         var passedFilterA = false
-        if ( filterGroupA.length > 0 ) {
-            for ( a = 0; a < filterGroupA.length; a++ ) {
+        if (filterGroupA.length > 0) {
+            for (a = 0; a < filterGroupA.length; a++) {
 
                 filter = filterGroupA[a]
-                if ( tile_ids.includes( filter ) ) {
+                if (tile_ids.includes(filter)) {
                     passedFilterA = true
                 }
             }
@@ -61,11 +65,11 @@ function applyFilter() {
         }
 
         var passedFilterB = false
-        if ( filterGroupB.length > 0 ) {
-            for ( b = 0; b < filterGroupB.length; b++ ) {
+        if (filterGroupB.length > 0) {
+            for (b = 0; b < filterGroupB.length; b++) {
 
                 filter = filterGroupB[b]
-                if ( tile_ids.includes( filter ) ) {
+                if (tile_ids.includes(filter)) {
                     passedFilterB = true
                 }
             }
@@ -74,11 +78,11 @@ function applyFilter() {
         }
 
         var passedFilterC = false
-        if ( filterGroupC.length > 0 ) {
-            for ( c = 0; c < filterGroupC.length; c++ ) {
+        if (filterGroupC.length > 0) {
+            for (c = 0; c < filterGroupC.length; c++) {
 
                 filter = filterGroupC[c]
-                if ( tile_ids.includes( filter ) ) {
+                if (tile_ids.includes(filter)) {
                     passedFilterC = true
                 }
             }
@@ -86,28 +90,27 @@ function applyFilter() {
             passedFilterC = true
         }
 
-        if ( passedFilterA && passedFilterB && passedFilterC ) {
-            showTile( tile )
+        if (passedFilterA && passedFilterB && passedFilterC) {
+            showTile(tile)
         } else {
-            hideTile( tile )
+            hideTile(tile)
         }
     }
 }
 
-function hideTile( tile ) {
+function hideTile(tile) {
     tile.style.display = "none";
 }
 
-function showTile( tile ) {
+function showTile(tile) {
     tile.style.display = "block";
 }
 
-function toggleChboxGroup( chbox ) {
+function toggleChboxGroup(chbox) {
     var groupParent = chbox.closest('.contentFilterList')
-    console.debug( groupParent )
 
     var chboxes = groupParent.getElementsByTagName('input')
-    for ( i = 0; i < chboxes.length; i++ ) {
+    for (i = 0; i < chboxes.length; i++) {
         chboxes[i].checked = chbox.checked
     }
     updateFilter()

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>| meyer.games</title>
+  <title>meyer.games</title>
   <link rel="icon" type="image/x-icon" href="index_files/icon.png">
   <link rel="stylesheet" href="styles.css">
 
@@ -10,6 +10,12 @@
   <script type="text/javascript" src="/js/collapse.js"></script>
   <script type="text/javascript" src="/js/playsound.js"></script>
   <script type="text/javascript" src="/js/project-tile-filter.js"></script>
+  <script language="javascript">
+    function start() {
+      initFilterables()
+      toggleCollapse(document.querySelector('post.filterable'))
+    }
+  </script>
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,7 +25,7 @@
   <img src="index_files/load-overlay-16x9.png" width="100%">
 </div> -->
 
-<body onload="initFilterables()">
+<body onload="start()">
   <section class="page-header">
 
     <nav></nav>
@@ -33,7 +39,7 @@
       <header-bar>
         <a href="home.html" style="text-decoration: none;">
           <button class="nav-button custom-button-active">
-            🏠️<br>Home <!--(blog page, basically)-->
+            📬<br>Blog <!--(blog page, basically)-->
           </button>
         </a>
         <a href="projects.html" style="text-decoration: none;">
@@ -72,17 +78,23 @@
         <post style="text-align: left">
           <h3>Filter By Topic</h3>
           <hr>
+
+          <ul class="contentFilterList">
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" onclick="updateFilter()" checked>
+             Show everything
+            </li>
+          </ul>
           <ul class="contentFilterList">
             <!-- <li><input type="checkbox" class="contentFilterChbox" onclick="toggleChboxGroup( this )"
               checked style="margin-left: -20px">
               <b>Updates</b>
             </li> -->
             <b>Updates</b>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-announce" onclick="updateFilter()" checked>
-             📣 Announcements <span style="color: var(--colour-darken-25)">(1)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-announce" onclick="updateFilter()">
+             📣 Announcements
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-progress" onclick="updateFilter()" checked>
-             🔔 Project Progress <span style="color: var(--colour-darken-25)">(1)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-progress" onclick="updateFilter()">
+             🔔 Project Progress
             </li>
           </ul>
           <ul class="contentFilterList">
@@ -90,23 +102,23 @@
               <b>Recommendations</b>
             </li> -->
             <b>Recommendations</b>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-games" onclick="updateFilter()">
-             🎮️ Games <span style="color: var(--colour-darken-25)">(0)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-games" onclick="updateFilter()">
+             🎮️ Games 
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-music" onclick="updateFilter()">
-             🎧️ Music <span style="color: var(--colour-darken-25)">(1)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-music" onclick="updateFilter()">
+             🎧️ Music
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-movies" onclick="updateFilter()">
-             📽️ Movies <span style="color: var(--colour-darken-25)">(0)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-movies" onclick="updateFilter()">
+             📽️ Movies 
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-books" onclick="updateFilter()">
-             📖 Books <span style="color: var(--colour-darken-25)">(0)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-books" onclick="updateFilter()">
+             📖 Books 
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-food" onclick="updateFilter()">
-             🍲 Food <span style="color: var(--colour-darken-25)">(2)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-food" onclick="updateFilter()">
+             🍲 Food
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-software" onclick="updateFilter()">
-             🌐 Software <span style="color: var(--colour-darken-25)">(0)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-software" onclick="updateFilter()">
+             🌐 Software 
             </li>
           </ul>
           <ul class="contentFilterList">
@@ -114,14 +126,14 @@
               <b>Just for fun</b>
             </li> -->
             <b>Funny Ha Ha</b>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-memes" onclick="updateFilter()">
-             🦖 Memes <span style="color: var(--colour-darken-25)">(0)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-memes" onclick="updateFilter()">
+             🦖 Memes 
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-ramblings" onclick="updateFilter()">
-             🗣️ Ramblings <span style="color: var(--colour-darken-25)">(0)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-ramblings" onclick="updateFilter()">
+             🗣️ Ramblings 
             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" id="cf-home-ramblings" onclick="updateFilter()">
-             🐈️ Cat pics <span style="color: var(--colour-darken-25)">(0)</span>
+            <li><input type="radio" class="contentFilterChbox" name="contentFilterA" id="cf-home-ramblings" onclick="updateFilter()">
+             🐈️ Cat pics 
             </li>
           </ul>
         </post>
@@ -144,12 +156,12 @@
           <p class="postbar-cat" onclick="toggleCollapse( this )">08/12/2026</p>
           <h2 class="postbar-title" onclick="toggleCollapse( this )">SELA. - certainly</h2>
           <div class="postbar-ctrls">
-            <img src="index_files/ui/collapse-open.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/collapse-closed.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
             <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
           </div>
         </div>
 
-        <post-content style="display: block">
+        <post-content style="display: none">
           <hr>
 
           <p align="center">
@@ -180,12 +192,12 @@
           <p class="postbar-cat" onclick="toggleCollapse( this )">26/05/2026</p>
           <h2 class="postbar-title" onclick="toggleCollapse( this )">Aubergine-tomato-lentil stew</h2>
           <div class="postbar-ctrls">
-            <img src="index_files/ui/collapse-open.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/collapse-closed.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
             <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
           </div>
         </div>
 
-        <post-content style="display: block">
+        <post-content style="display: none">
           <hr>
 
           <!-- <br>
@@ -360,12 +372,12 @@
           <p class="postbar-cat" onclick="toggleCollapse( this )">26/05/2026</p>
           <h2 class="postbar-title" onclick="toggleCollapse( this )">Low-effort, uninspired rice and beans</h2>
           <div class="postbar-ctrls">
-            <img src="index_files/ui/collapse-open.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/collapse-closed.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
             <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
           </div>
         </div>
 
-        <post-content style="display: block">
+        <post-content style="display: none">
           <hr>
 
           <br>
@@ -474,13 +486,13 @@
           <p class="postbar-cat" onclick="toggleCollapse( this )">25/05/2026</p>
           <h2 class="postbar-title" onclick="toggleCollapse( this )">My first Android port</h2>
           <div class="postbar-ctrls">
-            <img src="index_files/ui/collapse-open.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/collapse-closed.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
             <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
           </div>
         </div>
 
-        <post-content style="display: block">
-          <hr>
+        <post-content style="display: none">
+          <hr><br>
 
           <p>I've started progress on porting <b>10 Steps Ahead</b>, an arcade game I made as a school project in 2020</a>.</p>
           <br>
@@ -533,13 +545,13 @@
           <p class="postbar-cat" onclick="toggleCollapse( this )">19/05/2026</p>
           <h2 class="postbar-title" onclick="toggleCollapse( this )">My new website!!!</h2>
           <div class="postbar-ctrls">
-            <img src="index_files/ui/collapse-open.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/collapse-closed.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
             <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
           </div>
         </div>
 
-        <post-content style="display: block">
-          <hr>
+        <post-content style="display: none">
+          <hr><br>
 
           <p>A new home for the things I make and do :)</p>
           <p>Besides showcasing my projects, I'll be treating this website as a little social media experiment, where I'll be trying out some new(?) forms of staying in touch through the internet.</p>
