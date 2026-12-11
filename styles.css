@@ -279,6 +279,18 @@ img {
     outline-color: #444064;*/
 }
 
+.img-inline-left {
+    margin-left: 16px;
+    margin-right: 16px;
+    float: left;
+}
+
+.img-inline-right {
+    margin-left: 16px;
+    margin-right: 16px;
+    float: right;
+}
+
 tile div {
     outline: 2px solid var(--colour-darken-10);
 }
@@ -491,27 +503,30 @@ li {
     /*margin-left: 20px*/
 }
 
-.tooltip {
+.tooltip-trigger {
   position: relative;
   display: inline-block;
-  /*border-bottom: 1px dotted black;*/
-  cursor: pointer;
+  /*border-bottom: 1px dotted var(--colour-link-dark);*/
+  border-bottom: 1px dotted var(--colour-darken-50);
+  height: 1.25em;
+  cursor: help;
+  /*color: var(--colour-link-dark);*/
 }
 
-.tooltiptext {
+.tooltip {
   display: none;
-  width: 256px;
+  width: 320px;
   background-color: black;
   color: #fff;
   /*text-align: center;*/
   border-radius: 6px;
-  padding: 5px;
+  padding: 16px;
   position: absolute;
   top: 40px;
   z-index: 1;
 }
 
-.tooltip:hover .tooltiptext {
+.tooltip-trigger:hover .tooltip {
   display: block;
 }
 
@@ -767,6 +782,7 @@ columns {
     overscroll-behavior-x: none;
     /*margin-left: 5vw; /*this makes sure columns touch the edges of mobile screens*/
     /*margin-right: 5vw;*/
+    /*grid-template-columns: 120px 320px 120px;*/
     grid-template-columns: 1fr 3fr 1fr;
     scroll-snap-type: x mandatory;
     scroll-behavior: auto;
@@ -787,12 +803,14 @@ column {
     padding: 20px;
     flex: 0 0 85vw;
     scroll-snap-align: center;
+    /*width: 720px;*/
 }
 
 @media (min-width: 769px) {
   columns {
     display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
+    /*grid-template-columns: 120px 720px 120px;*/
+    grid-template-columns: 2fr 5fr 2fr;
     padding-left: 16rem;
     padding-right: 16rem;
     gap: 1rem;
@@ -802,7 +820,7 @@ column {
   }
 
   column {
-    width: 100%; /* Explicit width for stability */
+    /*width: 100%; /* Explicit width for stability */*/
     /*flex: 0 0 30%; /* Show 2 columns per row (approx 45% each + gap) */*/
     /*min-width: unset; /* Remove the 85vw restriction */*/
     /*scroll-snap-align: none;*/
@@ -834,7 +852,7 @@ column .sidebar {
 .sidebar post {
     font-size: 16px;
     float: right;
-    min-width: 14rem;
+    /*min-width: 14rem;*/
     /*width: 66.7%;*/
 }
 
