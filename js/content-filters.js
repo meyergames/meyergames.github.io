@@ -45,11 +45,6 @@ function toggleTiles( chbox ) {
     if( posts[i].id.includes( chbox.id ) ) {
       posts[i].style.display = vis
 
-      if (vis == "none") {
-        console.debug( "Hidden: " + posts[i].id )
-      } else {
-        console.debug( "Shown: " + posts[i].id )
-      }
     }
   }
 }

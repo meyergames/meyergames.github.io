@@ -47,6 +47,10 @@
     --colour-darken-10: #00000019;
     --colour-darken-25: #00000044;
     --colour-darken-50: #00000088;
+
+    --colour-puzzle-green: #bfffbf;
+    --colour-puzzle-yellow: #ffffbf;
+    --colour-puzzle-red: #ffbfbf;
 }
 
 /* GRAY TONES */

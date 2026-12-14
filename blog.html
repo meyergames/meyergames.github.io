@@ -10,6 +10,8 @@
   <script type="text/javascript" src="/js/collapse.js"></script>
   <script type="text/javascript" src="/js/playsound.js"></script>
   <script type="text/javascript" src="/js/project-tile-filter.js"></script>
+  <script type="text/javascript" src="/js/sidebar-right.js"></script>
+  <script type="text/javascript" src="/js/sidebar-right.js"></script>
   <script language="javascript">
     function start() {
       initFilterables()
@@ -149,6 +151,39 @@
     </div>
 
     <column id="filterablesContainer">
+      <post class="filterable" id="cf-home-progress">
+        <div class="postbar">
+          <h2 class="postbar-icon" onclick="toggleCollapse( this )">🔔</h2>
+          <p class="postbar-cat" onclick="toggleCollapse( this )">14/12/2026</p>
+          <h2 class="postbar-title" onclick="toggleCollapse( this )">Daily Lingo</h2>
+          <div class="postbar-ctrls">
+            <img src="index_files/ui/collapse-closed.png" class="postbar-ctrl" onclick="toggleCollapse( this )">
+            <img src="index_files/ui/close-button.png" class="postbar-ctrl" onclick="hidePost( this )">
+          </div>
+        </div>
+
+        <post-content style="display: none">
+          <hr><br>
+
+          <p>I've added a small daily puzzle game to the sidebar!</p>
+          <p>Honouring the cultural legacy of <a href="https://en.wikipedia.org/wiki/Lingo_(Dutch_game_show)" target="_blank">Lingo</a> and the hours I've spent watching it with my mom, Daily Lingo picks a word from a predefined list of Dutch words for you to guess. My version's special sauce is that I specifically seek out words with unusual (and/or misleading) letter combinations.</p>
+
+          <br><hr>
+
+          <post-half>
+          </post-half>
+          <post-half>
+            <p align="right">
+              <img src="index_files/icon-064.png">
+              <br>
+              posted on 9 december 2026
+              <br>
+              ✉️ <a href="mailto:daniel@meyer.games?subject=Connect Four">reply to this post</a>
+            </p>
+          </post-half>
+        </post-content>
+      </post>
+
       <post class="filterable" id="cf-home-progress">
         <div class="postbar">
           <h2 class="postbar-icon" onclick="toggleCollapse( this )">🔔</h2>
@@ -622,11 +657,7 @@
         .then(response => response.text())
         .then(data => {
           document.getElementById('sidebar-right').innerHTML = data;
-
-          const script = document.createElement('script');
-          script.src = 'https://status.cafe/current-status.js?name=meyergames';
-          script.async = true;
-          document.getElementById('statuscafe-smalltext').appendChild(script);
+          onSidebarLoaded();
       });
     </script>
 

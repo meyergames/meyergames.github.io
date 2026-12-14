@@ -12,6 +12,7 @@
   <script type="text/javascript" src="/js/collapse.js"></script>
   <script type="text/javascript" src="/js/playsound.js"></script>
   <script type="text/javascript" src="/js/project-tile-filter.js"></script>
+  <script type="text/javascript" src="/js/sidebar-right.js"></script>
 
 </head>
 
@@ -429,11 +430,7 @@
         .then(response => response.text())
         .then(data => {
           document.getElementById('sidebar-right').innerHTML = data;
-          
-          const script = document.createElement('script');
-          script.src = 'https://status.cafe/current-status.js?name=meyergames';
-          script.defer = true;
-          document.getElementById('statuscafe-smalltext').appendChild(script);
+          onSidebarLoaded();
       });
     </script>
 
