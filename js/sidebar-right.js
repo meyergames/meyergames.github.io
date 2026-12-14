@@ -167,9 +167,15 @@ function initDailyPuzzle() {
   options.set("XYLOGRAFIE", "XYLO______");
   options.set("SUMOWORSTELEN", "___OWO_______");
   options.set("ĲSTĲD", "_ST_D");
+  options.set("BĲZĲN", "B_Z_N");
   options.set("MODELLERING", "MODE___RING");
   options.set("TABBAARD", "_ABBA___");
   options.set("FILODEEG", "FILO____");
+  options.set("ZAAIOESTER", "__AIO_____");
+  options.set("HAAKAAS", "___KAAS");
+  options.set("FILMPRODUCENT", "_____________");
+  options.set("OPSLAGRUIMTE", "____________");
+  options.set("EXTRACTIE", "EXTRA____");
 
   const index = _getDailyIndex(options.size);
   var answer = Array.from(options.keys())[index];
