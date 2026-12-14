@@ -162,7 +162,7 @@ function initDailyPuzzle() {
   options.set("MICROFLORA", "___ROFL___");
   options.set("EMULGATOR", "____GATOR");
   options.set("ANANASSAP", "A_A_A__A_");
-  options.set("RECRUITER", "___RUITER");
+  options.set("RECRUITER", "___RUIT__");
   options.set("BOTONDERZOEK", "_OTON_______");
   options.set("XYLOGRAFIE", "XYLO______");
   options.set("SUMOWORSTELEN", "___OWO_______");
