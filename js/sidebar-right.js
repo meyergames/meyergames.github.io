@@ -158,7 +158,6 @@ function initDailyPuzzle() {
   options.set("RORSCHACHTEST", "___SCHACHT___");
   options.set("APOTHEOSE", "APO______");
   options.set("ONENIGHEIDJES", "ONENIGH______");
-  options.set("ONENIGHTSTAND", "ONENIGH______");
   options.set("KILOLITER", "__LOL____");
   options.set("MICROFLORA", "___ROFL___");
   options.set("EMULGATOR", "____GATOR");
@@ -170,6 +169,7 @@ function initDailyPuzzle() {
   options.set("ĲSTĲD", "_ST_D");
   options.set("MODELLERING", "MODE___RING");
   options.set("TABBAARD", "_ABBA___");
+  options.set("FILODEEG", "FILO____");
 
   const index = _getDailyIndex(options.size);
   var answer = Array.from(options.keys())[index];
