@@ -1,6 +1,7 @@
 
 var puzzleHint = "";
 var puzzleAnswer = "";
+var puzzleProgress = "";
 
 function onSidebarLoaded() {
   fetchCafeStatus()
@@ -32,19 +33,29 @@ function _getDailyIndex(maxIndex) {
 	return seed % maxIndex;
 }
 
+function _stringReplaceAt(original, index, replacement) {
+  return original.substring(0, index) + replacement + original.substring(index + replacement.length);
+}
+
 function _assignLetterColours(inputs) {
   var yellowHints = puzzleAnswer;
+  var incorrects = [];
   for (i = 0; i < inputs.length; i++) {
     const guess = inputs[i].value.toUpperCase();
     if (guess == puzzleAnswer[i]) {
       inputs[i].style = "width: 24px; margin: 4px; text-align: center; text-transform: uppercase; border: 1px solid black; background: var(--colour-puzzle-green);";
       yellowHints = yellowHints.replace(guess, '');
-    } else if (yellowHints.includes(guess)) {
-      inputs[i].style = "width: 24px; margin: 4px; text-align: center; text-transform: uppercase; border: 1px solid black; background: var(--colour-puzzle-yellow);";
-      yellowHints = yellowHints.replace(guess, '');
-      console.debug(yellowHints + " (removed " + guess + ")");
+      puzzleProgress = _stringReplaceAt(puzzleProgress, i, guess);
     } else {
       inputs[i].style = "width: 24px; margin: 4px; text-align: center; text-transform: uppercase; border: 1px solid black; background: var(--colour-puzzle-red);";
+      incorrects.push(inputs[i]);
+    }
+  }
+  for (i = 0; i < incorrects.length; i++) {
+    const guess = incorrects[i].value.toUpperCase();
+    if (yellowHints.includes(guess)) {
+      incorrects[i].style = "width: 24px; margin: 4px; text-align: center; text-transform: uppercase; border: 1px solid black; background: var(--colour-puzzle-yellow);";
+      yellowHints = yellowHints.replace(guess, '');
     }
   }
 }
@@ -165,6 +176,7 @@ function initDailyPuzzle() {
   var hint = options.get(answer);
   puzzleAnswer = answer.replaceAll('/', '');
   puzzleHint = hint.replaceAll('/', '');
+  puzzleProgress = puzzleHint;
 
   _generateNewPuzzleRow(puzzleAnswer, puzzleHint, false);
   _makeInputResponsive();
@@ -194,8 +206,13 @@ function _generateNewPuzzleRow(answer, hint, isRetry) {
         inputField.style = "width: 24px; margin: 4px; text-align: center; text-transform: uppercase; border: 1px solid black;";
         inputField.disabled = true;
         giveFocus = false;
-      } else if (isRetry && giveFocusTo == null) {
-        giveFocusTo = inputField;
+      } else {
+        if (puzzleProgress[i] != '_') {
+          inputField.placeholder = puzzleProgress[i];
+        }
+        if (isRetry && giveFocusTo == null) {
+          giveFocusTo = inputField;
+        }
       }
 
       if (answer.length > 6) {
