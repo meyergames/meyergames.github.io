@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>meyer.games</title>
+  <link rel="icon" type="image/x-icon" href="/index_files/icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <script src="/js/lib/jquery.js"></script>
+  <script type="text/javascript" src="/js/content-filters.js"></script>
+  <script type="text/javascript" src="/js/collapse.js"></script>
+  <script type="text/javascript" src="/js/playsound.js"></script>
+  <script type="text/javascript" src="/js/sidebar-right.js"></script>
+
+</head>
+
+<!-- <div class="loadoverlay">
+  <img src="index_files/load-overlay-16x9.png" width="100%">
+</div> -->
+
+<body>
+  <section>
+
+    <nav></nav>
+
+    <header>
+      <img src="/index_files/icon-064.png">
+      <h1>meyer.games</h1>
+      <br>
+
+      <header-bar>
+        <a href="/blog.html" style="text-decoration: none;">
+          <button class="nav-button custom-button">
+            📬<br>Blog <!--(blog page, basically)-->
+          </button>
+        </a>
+        <a href="/projects.html" style="text-decoration: none;">
+          <button class="nav-button custom-button">
+            🃏<br>Projects
+          </button>
+        </a>
+        <a href="/friends.html" style="text-decoration: none;">
+          <button class="nav-button custom-button">
+            👬🏼<br>Friends
+          </button>
+        </a>
+        <a href="/index.html" style="text-decoration: none;">
+          <button class="nav-button custom-button">
+            🧑🏼<br>About
+          </button>
+        </a>
+      </header-bar>
+    </header>
+
+  </section>
+
+  <columns>
+    <button class="nav-arrow left">←</button>
+    <column class="sidebar">
+
+      <post style="text-align: left">
+        <h3>Credits</h3>
+        <ul>
+          <li>
+            <a href="https://www.wur.nl/en" target="_blank">
+              Wageningen University & Research
+            </a>
+          </li>
+          <li>• 📝 Project Definition</li>
+          <li>• 📚️ Research</li>
+          <li>• 🎨 Visual Design</li>
+        </ul>
+        <ul>
+          <li><a href="/index.html">Daniel Meyer</a></li>
+          <li>• ⚙️ Gameplay Design</li>
+          <li>• ✍🏻 Content Writing</li>
+          <li>• 🎨 Visual Design</li>
+          <li>• 🛠️ Production </li>
+        </ul>
+        <ul>
+          <li><a href="https://archief.amsterdam/beeldbank/" target="_blank">Stadsarchief Amsterdam</a></li>
+          <li>• 🎨 Visual Resources</li>
+        </ul>
+        <ul>
+          <li><a href="https://thebeach.nu/" target="_blank">Stichting The Beach</a></li>
+          <li>• 🎨 Visual Resources</li>
+        </ul>
+      </post>
+
+      <post style="text-align: left">
+        <h3>Tools & Resources</h3>
+        <ul>
+          <li>Software</li>
+          <li>• ⚙️ <a href="https://shufflekit.com/" target="_blank">ShuffleKit</a></li>
+          <li>• 🎨 <a href="https://krita.org/en" target="_blank">Krita</a></li>
+          <li>• 🎨 <a href="https://inkscape.org/" target="_blank">Inkscape</a></li>
+          <li>• ✍🏼 <a href="https://libreoffice.org/download/" target="_blank">LibreOffice Writer</a></li>
+        </ul>
+        <ul>
+          <li>Production services</li>
+          <li>• 📦 <a href="https://allesvoormijnspel.nl/" target="_blank">Alles Voor Mijn Spel</a></li>
+          <li>• 🃏 <a href="https://printerette.nl/" target="_blank">Printerette</a></li>
+        </ul>
+      </post>
+    </column>
+
+    <column>
+
+      <post>
+        <h1 align="center" style="margin-bottom: -16px">Een Goede Buur...</h1>
+        <p align="center">A board game about social life within the neighbourhood</p>
+        
+        <hr><br><br>
+
+        <p align="center">
+          <img src="/index_files/items/een-goede-buur/box-front.jpg" width="640" style="border: 1px solid black; image-rendering: auto;">
+          <p align="center"><i>Visual design of the game's physical box<br>(top-side, English version)</i></p>
+        </p>
+
+        <br>
+        <p>A board game made in collaboration with <a href="https://www.wur.nl/en" target="_blank">Wageningen University & Research</a>, and in co-creation with inhabitants of Amsterdam Nieuw-West.</p>
+        <p>The game's title is derived from the Dutch saying "Een goede buur is beter dan een verre vriend", which loosely translates to "It's better to have a good neighbour than a faraway friend".</p>
+
+        <br><br>
+
+        <div class="tabdiv">
+          <p align="center" class="tablinkholder">
+            <button class="tablinks custom-button-active" onclick="showTabContent(event, 'Gameplay')">⚙️</button>
+            <button class="tablinks custom-button" onclick="showTabContent(event, 'Production')">🛠️</button>
+            <button class="tablinks custom-button" onclick="showTabContent(event, 'Content Writing')">✍🏻</button>
+            <button class="tablinks custom-button" onclick="showTabContent(event, 'Visual Design')">🎨</button>
+          </p>
+          <div id="Gameplay" class="tabcontent" style="display: block">
+            <br><h3 align="center">Gameplay Design</h3><br>
+            <p>At its core, <u>Een Goede Buur</u> is a game about managing your energy, money and happiness - all valuable resources within the context of neighbourhood social life.</p> 
+            <p>Each player plays as one of six fictional inhabitants of Amsterdam Nieuw-West, each with <span class="tooltip-trigger">their own balance of energy and money<span class="tooltip">For example, Sarah is a student with a lot of energy but little money, whereas Helena is an elderly person with more money but less energy.</span></span>.</p>
+
+            <br><br><hr><br><h4 align="center">Progression</h4>
+
+            <p align="center">
+              <img src="/index_files/items/een-goede-buur/game-board.jpg" width="400" style="border: 1px solid black; image-rendering: auto;">
+            </p>
+            <p>The game's progression system is very comparable to that of <a href="https://en.wikipedia.org/wiki/Game_of_the_Goose" target="_blank">Ganzenbord</a>: players throw dice to determine how far their pawns move on the game board.</p>
+            <p>However, the goal of this game is collaborative, rather than competitive. You don't win by reaching the final tile first; <i>everyone</i> wins once <i>all</i> players have reached the final tile.</p>
+
+            <br><br><hr><br><h4 align="center">Challenge</h4>
+
+            <p>
+            <p>When a player lands on an orange tile, they must draw an orange <u>Event card</u>. These cards represent daily events, from meeting a friend at the market to receiving a troubling phone call from a family member abroad.</p>
+            <p align="center">
+              <img src="/index_files/items/een-goede-buur/event-card-example.png" width="400" style="border: 1px solid black; image-rendering: auto;">
+            </p>
+            <p>When an Event card is drawn, the player can respond in up to 3 different ways. In the example above, the ideal solution is fairly obvious: just ring the dentist to solve the misunderstanding.</p>
+            <p>However, if you are playing as a character who doesn't get a lot of 🟩<u>Energy</u> each turn, you may not be able to afford option A. Not the end of the world if you have the 🟨🟨<u>Money</u> to spare for option B - if you don't, the stress from simply ignoring the bill will come at the cost of your most valuable resource...</p>
+            <p>If <i>any</i> player loses their last bit of 🔴<u>Happiness</u>, it's game over for <i>everyone</i>.</p>
+
+            <br><br><hr><br><h4 align="center">Tools</h4>
+
+            <p>
+            <p>As social beings, we are always surrounded by those around us - visibly or invisibly. If you don't have the energy for an important phone call, chances are there's someone nearby who is more than willing to help you out.</p>
+            <p>When faced with a challenging event, you may always ask your fellow players for some of their 🟩 or 🟨 - it is up to them to decide whether they can spare their resources.</p>
+            <p>After all, it's only a matter of time before you can return the favour!</p>
+            <br>
+            <img class="img-inline-left" src="/index_files/items/een-goede-buur/action-card-example.png" style="width: 200px; border: 1px solid black; image-rendering: auto;"/>
+            <p>Last but not least, each character has a personal set of blue <u>Action cards</u> matching their skills and personality. These may be played when a player lands on a blue tile.</p>
+            <p>These cards can be used to help one or more neighbours, yourself, or even both!</p>
+            <p>Each Action card can only be played once however, so use them wisely.</p>
+
+            <br><br><br><br><br><br><br><hr><br>
+            <p>For more detailed information, please refer to the rule book below!</p>
+            <br>
+            <p align="center">
+              <a href="/index_files/items/een-goede-buur/Een Goede Buur game rules (EN).pdf" target="_blank" style="text-decoration: none;" target="_blank">
+                <button class="custom-button-intab">
+                  🎞️<br>UX Prototype
+                </button>
+              </a>
+              <br><br>
+            </p>
+          </div>
+
+          <div id="Content Writing" class="tabcontent">
+            <br><h3 align="center">Content Writing</h3><br>
+            <p>(more info to be added)</p> 
+          </div>
+
+          <div id="Visual Design" class="tabcontent">
+            <br><h3 align="center">Visual Design</h3><br>
+            <p>(more info to be added)</p> 
+          </div>
+
+          <div id="Production" class="tabcontent">
+            <br><h3 align="center">Production</h3><br>
+            <p align="center">
+              <img class="img-inline-right" src="/index_files/items/een-goede-buur/preview.jpg" width="200" style="border: 1px solid black; image-rendering: auto;">
+            </p>
+            <p>While I've produced various board game prototypes before, this is the first project for which I was responsible for the full release-ready production and assembly: a custom-printed box and game board, a rule book, and various categories of playing cards and game pieces.</p>
+            <p>The Dutch version of the game is currently being produced; more images of the physical game are to be added soon.</p>
+
+            <br><br><hr><br><h4 align="center">Cards</h4>
+            <p>Given the game's broad target audience, I wanted to make sure people with sight impairments can reliably read the descriptions of each card. As such, I went for jumbo-sized playing cards with a matte finish, and spaced text more sparsely where possible.</p>
+            <p>Printing the cards was familiar enough: export the sheets of 300-dpi cards with CMYK colour profile to PDF, make sure the fronts align with the backs, pick a nice >200g/m² matte paper type, and print!</p>
+
+            <!-- <br><br><hr><br><h4 align="center">Progression</h4> -->
+            <br><br>
+
+            <p>(more info to be added)
+          </div>
+        </div>
+
+        <br>
+
+        <post-half>
+        </post-half>
+        <post-half>
+          <p align="right">
+            <img src="/index_files/icon-064.png">
+            <br>
+            last updated on 15 dec 2025
+            <br>
+            ✉️ <a href="mailto:daniel@meyer.games?subject=Een Goede Buur...">reply to this post</a>
+          </p>
+        </post-half>
+      </post>
+
+    </column>
+    <button class="nav-arrow right">→</button>
+
+    <div id="sidebar-right"></div>
+    <script>
+      fetch('/reusable/sidebar-right.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('sidebar-right').innerHTML = data;
+          onSidebarLoaded();
+      });
+    </script>
+    
+  </columns>
+
+  <footer>
+    <p>✉️ <a href="mailto:daniel@meyer.games">mail</a> | 🎮️ <a href="https://daniel-meyer.itch.io/" target="_blank">itch.io</a> | 🌐 <a href="https://github.com/meyergames/" target="_blank">github</a></p>
+  </footer>
+
+<script>
+function showTabContent(evt, tabName) {
+  var i, tabcontent, tablinks;
+  tabcontent = document.getElementsByClassName("tabcontent");
+  for (i = 0; i < tabcontent.length; i++) {
+    tabcontent[i].style.display = "none";
+  }
+  tablinks = document.getElementsByClassName("tablinks");
+  for (i = 0; i < tablinks.length; i++) {
+    tablinks[i].className = tablinks[i].className.replace("-active", "");
+  }
+  document.getElementById(tabName).style.display = "block";
+  evt.currentTarget.className += "-active";
+}
+</script>
+
+  <script src="/js/on-page-load.js"></script>
+</body>
+</html>
