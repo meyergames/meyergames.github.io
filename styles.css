@@ -37,7 +37,7 @@
     --colour-button-shadow: #6b3934;
 
     --colour-container-bg: #fbf5e3;
-    --colour-container-border: #6b3934;
+    --colour-container-border: #a98682;
 
     --colour-link-light: #fbf5e3;
     --colour-link-dark: #d57269;
@@ -223,11 +223,12 @@ body {
     /*letter-spacing: 2px;*/
     /*line-height: 27px;*/
     font-size: 16px;
-    background-image: url('/index_files/bg2.png');
+    background-image: url('/index_files/bg-warm-radial-bottom-1920.png');
     background-position-x: center;
     /*background-position-y: 76px;*/
-    /*background-size: cover;*/
-    background-repeat: no-repeat;
+    /*background-repeat: no-repeat;*/
+    /*background-repeat: round;*/
+    background-attachment: fixed;
     background-color: var(--colour-bg);
 }
 
@@ -903,6 +904,10 @@ footer {
     padding: 10px;
     text-align: center;
     color: white;
+}
+
+footer a {
+    color: var(--colour-button);
 }
 
 /* Responsive layout - makes the two columns/boxes stack on top of each other instead of next to each other, on small screens */
