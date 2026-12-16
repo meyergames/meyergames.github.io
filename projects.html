@@ -137,6 +137,28 @@
         </post>
 
         <post style="text-align: left">
+          <h3>Filter By Status</h3>
+          <hr>
+          <ul class="contentFilterList">
+            <!-- <li><input type="checkbox" class="contentFilterChbox" onclick="toggleChboxGroup( this )" style="margin-left: -20px">
+              <b>(De)select all</b>
+            </li> -->
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
+              id="cf-status-released" onclick="updateFilter()">
+               🏡 Released <span style="color: var(--colour-darken-25)">(5)</span>
+             </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
+              id="cf-status-dev" onclick="updateFilter()">
+               🏗️ In Development <span style="color: var(--colour-darken-25)">(3)</span>
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
+              id="cf-status-proto" onclick="updateFilter()">
+               🏚️ Prototype <span style="color: var(--colour-darken-25)">(10)</span>
+            </li>
+          </ul>
+        </post>
+
+        <post style="text-align: left">
           <h3>Filter By Work</h3>
           <hr>
           <ul class="contentFilterList">
@@ -169,36 +191,6 @@
             </li>
           </ul>
         </post>
-
-        <post style="text-align: left">
-          <h3>Filter By Status</h3>
-          <hr>
-          <ul class="contentFilterList">
-            <!-- <li><input type="checkbox" class="contentFilterChbox" onclick="toggleChboxGroup( this )" style="margin-left: -20px">
-              <b>(De)select all</b>
-            </li> -->
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
-              id="cf-status-released" onclick="updateFilter()">
-               🏡 Released <span style="color: var(--colour-darken-25)">(5)</span>
-             </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
-              id="cf-status-dev" onclick="updateFilter()">
-               🏗️ In Development <span style="color: var(--colour-darken-25)">(3)</span>
-            </li>
-            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
-              id="cf-status-proto" onclick="updateFilter()">
-               🏚️ Prototype <span style="color: var(--colour-darken-25)">(10)</span>
-            </li>
-          </ul>
-        </post>
-
-        <!-- <post style="text-align: left">
-          <h3>Filter By Type</h3>
-          <ul>
-            <li><input type="checkbox" checked> 🧑🏼 Solo Projects</li>
-            <li><input type="checkbox" checked> 👬🏼 Collaborations</li>
-          </ul>
-        </post> -->
       </column>
     </div>
 
