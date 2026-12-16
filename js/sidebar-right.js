@@ -161,10 +161,9 @@ function initDailyPuzzle() {
   options.set("KILOLITER", "__LOL____");
   options.set("MICROFLORA", "___ROFL___");
   options.set("EMULGATOR", "____GATOR");
-  options.set("ANANASSAP", "A_A_A__A_");
   options.set("RECRUITER", "___RUIT__");
   options.set("BOTONDERZOEK", "_OTON_______");
-  options.set("XYLOGRAFIE", "XYLO______");
+  options.set("XYLOGRAFIE", "X_________");
   options.set("SUMOWORSTELEN", "___OWO_______");
   options.set("ĲSTĲD", "_ST_D");
   options.set("BĲZĲN", "B_Z_N");
@@ -172,7 +171,6 @@ function initDailyPuzzle() {
   options.set("TABBAARD", "_ABBA___");
   options.set("FILODEEG", "FILO____");
   options.set("ZAAIOESTER", "__AIO_____");
-  options.set("HAAKAAS", "___KAAS");
   options.set("FILMPRODUCENT", "_____________");
   options.set("OPSLAGRUIMTE", "____________");
   options.set("EXTRACTIE", "EXTRA____");
