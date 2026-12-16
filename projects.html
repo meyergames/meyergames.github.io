@@ -13,6 +13,12 @@
   <script type="text/javascript" src="./js/playsound.js"></script>
   <script type="text/javascript" src="./js/project-tile-filter.js"></script>
   <script type="text/javascript" src="./js/sidebar-right.js"></script>
+  <script language="javascript">
+    function start() {
+      initTiles()
+      initFilterables()
+    }
+  </script>
 
 </head>
 
@@ -20,7 +26,7 @@
   <img src="index_files/load-overlay-16x9.png" width="100%">
 </div> -->
 
-<body onload="initTiles()">
+<body onload="start()">
   <section>
 
     <header>
@@ -65,19 +71,19 @@
           <ul class="contentFilterList">
             <b>Show projects that could use another...</b>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
-              id="cf-collab-2d" onclick="updateFilter()">
+              id="collab-2d" onclick="updateFilter()">
                🖼️ 2D artist
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
-              id="cf-collab-3d" onclick="updateFilter()">
+              id="collab-3d" onclick="updateFilter()">
                🧊 3D artist
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
-              id="cf-collab-code" onclick="updateFilter()">
+              id="collab-programming" onclick="updateFilter()">
                💻 Programmer
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
-              id="cf-collab-music" onclick="updateFilter()">
+              id="collab-music" onclick="updateFilter()">
                🎼 Musician
             </li>
           </ul>
@@ -93,15 +99,15 @@
             </li> -->
             <b>Games</b>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
-              id="cf-proj-vidya" onclick="updateFilter()" checked>
+              id="category-videogames" onclick="updateFilter()" checked>
                🎮️ Video Games <span style="color: var(--colour-darken-25)">(8)</span>
              </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
-              id="cf-proj-mods" onclick="updateFilter()" checked>
+              id="category-mods" onclick="updateFilter()" checked>
                🔧 Mods <span style="color: var(--colour-darken-25)">(2)</span>
              </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
-              id="cf-proj-board" onclick="updateFilter()" checked>
+              id="category-boardgames" onclick="updateFilter()" checked>
                🎲 Board Games <span style="color: var(--colour-darken-25)">(3)</span>
              </li>
           </ul>
@@ -112,11 +118,11 @@
             </li> -->
             <b>Tech</b>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
-              id="cf-proj-systems" onclick="updateFilter()" checked>
+              id="category-systems" onclick="updateFilter()" checked>
                ⚙️ Systems <span style="color: var(--colour-darken-25)">(2)</span>
              </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
-              id="cf-proj-tech" onclick="updateFilter()" checked>
+              id="category-gadgets" onclick="updateFilter()" checked>
                📟️ Gadgets <span style="color: var(--colour-darken-25)">(2)</span>
              </li>
           </ul>
@@ -126,11 +132,11 @@
             </li> -->
             <b>Misc.</b>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
-              id="cf-proj-music" onclick="updateFilter()">
+              id="category-music" onclick="updateFilter()">
                🎶 Music <span style="color: var(--colour-darken-25)">(3)</span>
              </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
-              id="cf-proj-misc" onclick="updateFilter()">
+              id="category-misc" onclick="updateFilter()">
                🌻 Misc. <span style="color: var(--colour-darken-25)">(0)</span>
              </li>
           </ul>
@@ -144,15 +150,15 @@
               <b>(De)select all</b>
             </li> -->
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
-              id="cf-status-released" onclick="updateFilter()">
+              id="status-released" onclick="updateFilter()">
                🏡 Released <span style="color: var(--colour-darken-25)">(5)</span>
              </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
-              id="cf-status-dev" onclick="updateFilter()">
+              id="status-wip" onclick="updateFilter()">
                🏗️ In Development <span style="color: var(--colour-darken-25)">(3)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterB" 
-              id="cf-status-proto" onclick="updateFilter()">
+              id="status-prototype" onclick="updateFilter()">
                🏚️ Prototype <span style="color: var(--colour-darken-25)">(10)</span>
             </li>
           </ul>
@@ -166,27 +172,27 @@
               <b>(De)select all</b>
             </li> -->
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterC" 
-              id="cf-work-dsn" onclick="updateFilter()">
+              id="work-design" onclick="updateFilter()">
                ⚙️ Design <span style="color: var(--colour-darken-25)">(17)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterC" 
-              id="cf-work-dev" onclick="updateFilter()">
+              id="work-programming" onclick="updateFilter()">
                💻️ Programming <span style="color: var(--colour-darken-25)">(8)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterC" 
-              id="cf-work-ux" onclick="updateFilter()">
+              id="work-ux" onclick="updateFilter()">
                🎛️ UX Design <span style="color: var(--colour-darken-25)">(10)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterC" 
-              id="cf-work-writing" onclick="updateFilter()">
+              id="work-writing" onclick="updateFilter()">
                ✍🏻 Writing <span style="color: var(--colour-darken-25)">(9)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterC" 
-              id="cf-work-visual" onclick="updateFilter()">
+              id="work-visual" onclick="updateFilter()">
                🎞️ Visuals <span style="color: var(--colour-darken-25)">(6)</span>
             </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterC" 
-              id="cf-work-lead" onclick="updateFilter()">
+              id="work-lead" onclick="updateFilter()">
                📊 Group Leading <span style="color: var(--colour-darken-25)">(1)</span>
             </li>
           </ul>
@@ -204,7 +210,7 @@
             <br>
           </div>
 
-        <tilecontainer class="filterable" id="cf-proj-board cf-status-dev cf-work-dsn cf-work-writing cf-work-visual cf-work-ux">
+        <tilecontainer class="filterable" id="category-boardgames status-wip work-design work-writing work-visual work-ux">
           <div class="showhim">
             <a href="projects/games/physical/een-goede-buur/overview.html">
               <tile>
@@ -224,7 +230,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-dev cf-work-dsn cf-work-dev cf-work-writing cf-work-visual cf-work-ux cf-collab-2d cf-collab-code cf-collab-music">
+        <tilecontainer class="filterable" id="category-videogames status-wip work-design work-programming work-writing work-visual work-ux collab-2d collab-programming collab-music">
           <div class="showhim">
             <a href="projects/games/digital/acting-thinking-feeling/overview.html">
               <tile>
@@ -244,7 +250,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-released cf-work-dsn cf-work-writing cf-work-ux cf-work-lead">
+        <tilecontainer class="filterable" id="category-videogames status-released work-design work-writing work-ux work-lead">
           <div class="showhim">
             <a href="projects/games/digital/royal-game-of-ur/overview.html">
               <tile>
@@ -263,7 +269,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-released cf-work-dsn cf-work-dev cf-work-writing cf-work-visual cf-work-ux cf-collab-2d cf-collab-music">
+        <tilecontainer class="filterable" id="category-videogames status-released work-design work-programming work-writing work-visual work-ux collab-2d collab-music">
           <div class="showhim">
             <a href="projects/games/digital/funny-monkey-game/play.html">
             <!-- <a href="https://daniel-meyer.itch.io/funny-monkey-game"> -->
@@ -296,7 +302,7 @@
           <h2 align="center" style="padding-top: 80px;">↓ 2025 ↓</h2>
         </div> -->
 
-        <tilecontainer class="filterable" id="cf-proj-systems cf-status-dev cf-work-dsn cf-work-writing cf-work-visual cf-work-ux">
+        <tilecontainer class="filterable" id="category-systems status-wip work-design work-writing work-visual work-ux">
           <div class="showhim">
             <a href="#">
               <tile>
@@ -316,7 +322,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-released cf-work-dsn cf-work-dev cf-work-ux cf-collab-3d cf-collab-music">
+        <tilecontainer class="filterable" id="category-videogames status-released work-design work-programming work-ux collab-3d collab-music">
           <div class="showhim">
             <!-- <a href="http://daniel-meyer.itch.io/10-steps-ahead" target="_blank"> -->
             <a href="projects/games/digital/10-steps-ahead/play.html">
@@ -337,7 +343,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-proto cj-work-dev cf-work-dsn cf-work-ux cf-collab-code cf-collab-2d">
+        <tilecontainer class="filterable" id="category-videogames status-prototype cj-work-programming work-design work-ux collab-programming collab-2d">
           <div class="showhim">
             <a href="projects/games/digital/hybrid-combat-system/overview.html">
               <tile>
@@ -356,7 +362,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-mods cf-status-proto cf-work-dsn cf-work-dev">
+        <tilecontainer class="filterable" id="category-mods status-prototype work-design work-programming">
           <div class="showhim">
             <a href="projects/games/digital/mods/pokemon-emerald/overview.html">
               <tile>
@@ -375,7 +381,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-mods cf-status-released cf-work-dsn cf-work-dev">
+        <tilecontainer class="filterable" id="category-mods status-released work-design work-programming">
           <div class="showhim">
             <a href="projects/games/digital/mods/noita/overview.html">
               <tile>
@@ -394,7 +400,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-systems cf-status-prototype cf-work-dsn cf-work-ux cf-work-writing">
+        <tilecontainer class="filterable" id="category-systems status-prototypetype work-design work-ux work-writing">
           <div class="showhim">
             <a href="projects/systems/spullenbieb/overview.html">
               <tile>
@@ -413,7 +419,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-board cf-status-proto cf-work-dsn cf-work-writing">
+        <tilecontainer class="filterable" id="category-boardgames status-prototype work-design work-writing">
           <div class="showhim">
             <!-- <a href="projects/games/analog/health-point"> -->
             <a href="404.html">
@@ -433,7 +439,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-prototype cf-work-writing cf-work-ux">
+        <tilecontainer class="filterable" id="category-videogames status-prototypetype work-writing work-ux">
           <div class="showhim">
             <!-- <a href="projects/games/analog/health-point"> -->
             <a href="projects/games/digital/ill-wind/overview.html">
@@ -453,7 +459,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-tech cf-status-prototype cf-work-dsn">
+        <tilecontainer class="filterable" id="category-gadgets status-prototypetype work-design">
           <div class="showhim">
             <!-- <a href="projects/games/analog/health-point"> -->
             <a href="projects/tech/celestial-connection/overview.html">
@@ -473,7 +479,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-tech cf-status-released cf-work-dsn cf-work-dev cf-work-visual cf-work-ux">
+        <tilecontainer class="filterable" id="category-gadgets status-released work-design work-programming work-visual work-ux">
           <div class="showhim">
             <!-- <a href="projects/tech/hydrobuddy.html"> -->
             <a href="https://www.instructables.com/-HydroBuddy-/">
@@ -493,7 +499,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-board cf-status-proto cf-work-dsn cf-work-writing">
+        <tilecontainer class="filterable" id="category-boardgames status-prototype work-design work-writing">
           <div class="showhim">
             <!-- <a href="projects/games/analog/health-point"> -->
             <a href="/404.html">
@@ -513,7 +519,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-music">
+        <tilecontainer class="filterable" id="category-music">
           <div class="showhim">
             <a href="projects/music/prod-zentrum/index.html">
               <tile>
@@ -532,7 +538,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-board cf-status-proto cf-work-dsn cf-work-visual">
+        <tilecontainer class="filterable" id="category-boardgames status-prototype work-design work-visual">
           <div class="showhim">
             <a href="/404.html">
               <tile>
@@ -552,7 +558,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-proto cf-work-dsn cf-work-dev">
+        <tilecontainer class="filterable" id="category-videogames status-prototype work-design work-programming">
           <div class="showhim">
             <a href="/404.html">
               <tile>
@@ -571,7 +577,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-proto cf-work-dsn cf-work-dev">
+        <tilecontainer class="filterable" id="category-videogames status-prototype work-design work-programming">
           <div class="showhim">
             <a href="/404.html">
               <tile>
@@ -590,7 +596,7 @@
           </div>
         </tilecontainer>
 
-        <!-- <tilecontainer class="filterable" id="cf-proj-vidya cf-status-proto cf-work-dsn cf-work-dev">
+        <!-- <tilecontainer class="filterable" id="category-videogames status-prototype work-design work-programming">
           <div class="showhim">
             <a href="https://www.youtube.com/watch?v=8bmS-hf046E">
               <tile>
@@ -609,7 +615,7 @@
           </div>
         </tilecontainer> -->
 
-        <tilecontainer class="filterable" id="cf-proj-music">
+        <tilecontainer class="filterable" id="category-music">
           <div class="showhim">
             <a href="projects/music/mellow-fellows/index.html">
               <tile>
@@ -628,7 +634,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-music">
+        <tilecontainer class="filterable" id="category-music">
           <div class="showhim">
             <a href="projects/music/prod-beekah/index.html">
               <tile>

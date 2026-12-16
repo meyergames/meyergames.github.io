@@ -57,7 +57,6 @@ function applyFilter() {
         var tile_ids = tile.id
 
         var passedFilterA = false
-        console.debug("filterGroupA.length = " + filterGroupA.length)
         if (filterGroupA.length > 0) {
             for (a = 0; a < filterGroupA.length; a++) {
 

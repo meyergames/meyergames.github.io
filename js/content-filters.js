@@ -2,13 +2,14 @@
 // POSTS
 
 function initPosts() {
+  handleUrlParams();
   var chboxes = document.getElementsByName( "ContentFilter" );
   for( var i=0; i<chboxes.length; i++ ) {
     togglePosts( chboxes[i] )
   }
 }
 
-function togglePosts( chbox ) {
+function togglePosts(chbox) {
   var vis = "none";
   if( chbox.checked ) {
     vis = "block";
@@ -22,7 +23,33 @@ function togglePosts( chbox ) {
   }
 }
 
+function handleUrlParams() {
+  const keys = Array.of("topic", "collab", "category", "status", "work", "expertise");
 
+  var boxesToEnable = new Array();
+  for (i = 0; i < keys.length; i++) {
+    const filter = new URLSearchParams(window.location.search).get(keys[i]);
+    if (filter) {
+      const split = filter.split(',');
+      for (j = 0; j < split.length; j++) {
+        const inputEl = document.getElementById(keys[i] + "-" + split[j]);
+        if (inputEl && inputEl.tagName == "INPUT") {
+          boxesToEnable.push(inputEl);
+        }
+      }
+    }
+  }
+
+  if (boxesToEnable.length > 0) {
+    var chboxes = document.getElementsByClassName("contentFilterChbox");
+    for (i = 0; i < chboxes.length; i++) {
+      chboxes[i].checked = false;
+    }
+    for (i = 0; i < boxesToEnable.length; i++) {
+      boxesToEnable[i].checked = true;
+    }
+  }
+}
 
 // TILES
 
