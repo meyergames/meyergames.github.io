@@ -13,6 +13,12 @@
   <script type="text/javascript" src="/js/playsound.js"></script>
   <script type="text/javascript" src="/js/project-tile-filter.js"></script>
   <script type="text/javascript" src="/js/sidebar-right.js"></script>
+  <script language="javascript">
+    function start() {
+      initTiles()
+      initFilterables()
+    }
+  </script>
 
 </head>
 
@@ -20,7 +26,7 @@
   <img src="index_files/load-overlay-16x9.png" width="100%">
 </div> -->
 
-<body onload="initTiles()">
+<body onload="start()">
   <section>
 
     <header>
@@ -56,14 +62,38 @@
 
   <columns>
     <button class="nav-arrow left">←</button>
-    <column class="sidebar">
-    </column>
+    <div>
+      <column class="sidebar">
+        <post style="text-align: left">
+          <h3>Filter By Expertise</h3>
+          <hr>
+          <ul class="contentFilterList">
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
+              id="cf-exp-dsn" onclick="updateFilter()">
+               ⚙️ Design
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
+              id="cf-exp-dev" onclick="updateFilter()">
+               💻️ Programming
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
+              id="cf-exp-art" onclick="updateFilter()">
+               🎨 Digital Art
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
+              id="cf-exp-music" onclick="updateFilter()">
+               🎼 Music
+            </li>
+          </ul>
+        </post>
+      </column>
+    </div>
 
     <column>
 
-      <post id="filterablesContainer" style="background-color: transparent; border-bottom: none">
+      <post id="filterablesContainer" class="tileHolder" style="background-color: transparent; border-bottom: none">
 
-        <tilecontainer>
+        <tilecontainer class="filterable" id="cf-exp-art">
           <div class="showhim">
             <a href="https://www.artstation.com/humanpersonjulian" target="_blank">
               <tile>
@@ -82,7 +112,7 @@
           </div>
         </tilecontainer>
         
-        <tilecontainer>
+        <tilecontainer class="filterable" id="cf-exp-dsn">
           <div class="showhim">
             <a href="https://joppedekkers.com/" target="_blank">
               <tile>
@@ -101,7 +131,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer>
+        <tilecontainer class="filterable" id="cf-exp-dev">
           <div>
             <a href="https://simondebruijne.com/" target="_blank">
               <tile>
@@ -121,7 +151,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer>
+        <tilecontainer class="filterable" id="cf-exp-music">
           <div class="showhim">
             <a href="https://soundcloud.com/boschmusic" target="_blank">
               <tile>
