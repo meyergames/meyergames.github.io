@@ -59,6 +59,35 @@
     <div>
       <column class="sidebar">
 
+        <post style="text-align: left; background-color: var(--colour-item-bg);">
+          <h3>Wanna collab?</h3>
+          <hr>
+          <ul class="contentFilterList">
+            <b>Show projects that could use another...</b>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
+              id="cf-collab-2d" onclick="updateFilter()">
+               🖼️ 2D artist
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
+              id="cf-collab-3d" onclick="updateFilter()">
+               🧊 3D artist
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
+              id="cf-collab-code" onclick="updateFilter()">
+               💻 Programmer
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
+              id="cf-collab-music" onclick="updateFilter()">
+               🎼 Musician
+            </li>
+            <li><input type="checkbox" class="contentFilterChbox" name="contentFilterD" 
+              id="cf-collab-misc" onclick="updateFilter()">
+               ❓ Misc.
+            </li>
+          </ul>
+          <p>Want me to join your project instead? Feel free to <a href="mailto:daniel@meyer.games?subject=Let's collab!">send me an email</a> :)</p>
+        </post>
+
         <post style="text-align: left">
           <h3>Filter By Category</h3>
           <hr>
@@ -88,7 +117,7 @@
             <b>Tech</b>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
               id="cf-proj-systems" onclick="updateFilter()" checked>
-               ⚙️ Systems <span style="color: var(--colour-darken-25)">(1)</span>
+               ⚙️ Systems <span style="color: var(--colour-darken-25)">(2)</span>
              </li>
             <li><input type="checkbox" class="contentFilterChbox" name="contentFilterA" 
               id="cf-proj-tech" onclick="updateFilter()" checked>
@@ -198,7 +227,6 @@
                   <img src="index_files/items/een-goede-buur/preview.jpg" width="100%" height="100%">
                   <div class="showme">
                     <p>A board game about the importance of having a broad social network in your neighbourhood.</p>
-                    <p>Made in collaboration with Wageningen University, and in co-creation with the inhabitants of Amsterdam Nieuw-West.</p>
                     <!-- <p>Made in Godot.</p> -->
                   </div>
                 </div>
@@ -208,7 +236,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-dev cf-work-dsn cf-work-dev cf-work-writing cf-work-visual cf-work-ux">
+        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-dev cf-work-dsn cf-work-dev cf-work-writing cf-work-visual cf-work-ux cf-collab-2d cf-collab-code cf-collab-music">
           <div class="showhim">
             <a href="projects/games/digital/acting-thinking-feeling/play.html">
               <tile>
@@ -219,11 +247,10 @@
                   <img src="index_files/items/acting-thinking-feeling/preview.jpg" width="100%" height="100%">
                   <div class="showme">
                     <p>A digital card game in which you try to diffuse an emotional conflict between two friends.</p>
-                    <p>The cards you draw are based on the emotions your character feels; the cards you play influence the emotions of the other - and vice versa.</p>
                     <!-- <p>Made in Godot.</p> -->
                   </div>
                 </div>
-                <datelabel>2025</datelabel>
+                <datelabel>2026</datelabel>
               </tile>
             </a>
           </div>
@@ -239,7 +266,7 @@
                 <div class="showhim">
                   <img src="index_files/items/royal-game-of-ur/preview.jpg" width="100%" height="100%">
                   <div class="showme">
-                    <p>Play the world’s oldest board game in an authentic digital environment!<br><br>Made in collaboration with Leiden University.</p>
+                    <p>Play the world’s oldest board game in an authentic digital environment!</p>
                   </div>
                 </div>
                 <datelabel>2024</datelabel>
@@ -248,7 +275,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-released cf-work-dsn cf-work-dev cf-work-writing cf-work-visual cf-work-ux">
+        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-released cf-work-dsn cf-work-dev cf-work-writing cf-work-visual cf-work-ux cf-collab-2d cf-collab-music">
           <div class="showhim">
             <a href="projects/games/digital/funny-monkey-game/play.html">
             <!-- <a href="https://daniel-meyer.itch.io/funny-monkey-game"> -->
@@ -281,7 +308,27 @@
           <h2 align="center" style="padding-top: 80px;">↓ 2025 ↓</h2>
         </div> -->
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-released cf-work-dsn cf-work-dev cf-work-ux">
+        <tilecontainer class="filterable" id="cf-proj-systems cf-status-dev cf-work-dsn cf-work-writing cf-work-visual cf-work-ux">
+          <div class="showhim">
+            <a href="#">
+              <tile>
+                <div class="tile-header">
+                  <h2>meyer.games</h2>
+                </div>
+                <div class="showhim">
+                  <img src="index_files/items/meyer-games/preview.jpg" width="100%" height="100%">
+                  <div class="showme">
+                    <p>The website you're currently visiting!</p>
+                    <!-- <p>Made in Godot.</p> -->
+                  </div>
+                </div>
+                <datelabel>2026</datelabel>
+              </tile>
+            </a>
+          </div>
+        </tilecontainer>
+
+        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-released cf-work-dsn cf-work-dev cf-work-ux cf-collab-3d cf-collab-music">
           <div class="showhim">
             <!-- <a href="http://daniel-meyer.itch.io/10-steps-ahead" target="_blank"> -->
             <a href="projects/games/digital/10-steps-ahead/play.html">
@@ -294,7 +341,6 @@
                   <div class="showme">
                     <!-- <br> -->
                     <p>An Android port-in-progress of an arcade puzzle game I made in 2020; also playable in the browser.</p>
-                    <p>Comes with a daily seed + leaderboard, as well as an all-time leaderboard.</p>
                   </div>
                 </div>
                 <datelabel>2026</datelabel>
@@ -303,9 +349,9 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-proto cj-work-dev cf-work-dsn cf-work-ux">
+        <tilecontainer class="filterable" id="cf-proj-vidya cf-status-proto cj-work-dev cf-work-dsn cf-work-ux cf-collab-code cf-collab-2d">
           <div class="showhim">
-            <a href="/404.html">
+            <a href="projects/games/digital/hybrid-combat-system/overview.html">
               <tile>
                 <div class="tile-header">
                   <h2>Hybrid Combat System</h2>
@@ -314,7 +360,6 @@
                   <img src="index_files/items/turn-based-combat-system/preview.gif" width="100%" height="100%">
                   <div class="showme">
                     <p>A combat system that combines turn-based strategy with real-time input commands.</p>
-                    <p>This project is currently on hold, though I would love to pick it up again. If you are a (pixel) artist and this GIF appeals to you, be sure to send me an email!</p>
                   </div>
                 </div>
                 <datelabel>2026</datelabel>
@@ -342,7 +387,7 @@
           </div>
         </tilecontainer>
 
-        <tilecontainer class="filterable" id="cf-proj-mods cf-status-released cf-status-dev cf-work-dsn cf-work-dev">
+        <tilecontainer class="filterable" id="cf-proj-mods cf-status-released cf-work-dsn cf-work-dev">
           <div class="showhim">
             <a href="projects/games/digital/mods/noita/overview.html">
               <tile>

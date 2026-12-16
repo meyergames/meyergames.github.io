@@ -37,7 +37,9 @@
     --colour-button-shadow: #6b3934;
 
     --colour-container-bg: #fbf5e3;
-    --colour-container-border: #a98682;
+    --colour-container-border: #00000044;
+    --colour-post-highlighted: #def0be;
+    --colour-post-highlighted-border: #b0be96;
 
     --colour-link-light: #fbf5e3;
     --colour-link-dark: #d57269;
@@ -328,6 +330,12 @@ tile {
     border: 6px solid var(--colour-darken-10);
     border-bottom: 8px solid var(--colour-darken-25);
 }
+
+/*@media (max-width: 769px) {
+    tile {
+        width: 50%;
+    }
+}*/
 
 tile datelabel {
     position: absolute;

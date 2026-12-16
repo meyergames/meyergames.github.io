@@ -13,6 +13,7 @@ function updateFilter() {
     filterGroupA = []
     filterGroupB = []
     filterGroupC = []
+    filterGroupD = []
     for (i = 0; i < cflists.length; i++) {
         chboxes = cflists[i].getElementsByTagName("input")
         
@@ -30,10 +31,14 @@ function updateFilter() {
                 else if (chboxName == "contentFilterC") {
                     filterGroupC.push(filter)
                 }
+                else if (chboxName == "contentFilterD") {
+                    filterGroupD.push(filter)
+                }
                 else if (chboxName == "contentFilterDisabled") {
                     filterGroupA.push(filter)
                     filterGroupB.push(filter)
                     filterGroupC.push(filter)
+                    filterGroupD.push(filter)
                 }
             }
         }
@@ -90,7 +95,20 @@ function applyFilter() {
             passedFilterC = true
         }
 
-        if (passedFilterA && passedFilterB && passedFilterC) {
+        var passedFilterD = false
+        if (filterGroupD.length > 0) {
+            for (d = 0; d < filterGroupD.length; d++) {
+
+                filter = filterGroupD[d]
+                if (tile_ids.includes(filter)) {
+                    passedFilterD = true
+                }
+            }
+        } else {
+            passedFilterD = true
+        }
+
+        if (passedFilterA && passedFilterB && passedFilterC && passedFilterD) {
             showTile(tile)
         } else {
             hideTile(tile)
