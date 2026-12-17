@@ -1,30 +1,59 @@
 
+var puzzleLevel = 1;
+const PUZZLE_MAX_LEVEL = 3;
+
 var puzzleHint = "";
 var puzzleAnswer = "";
 var puzzleProgress = "";
+const options_lv1 = new Map();
+const options_lv2 = new Map();
+const options_lv3 = new Map();
 
 function onSidebarLoaded() {
-  fetchCafeStatus()
-	initDailyPuzzle()
+  fetchCafeStatus();
+  initPuzzleOptions();
+	initDailyPuzzle(1);
+  makeInputResponsive();
+}
+
+function initPuzzleOptions() {
+  options_lv1.set("WEGGEGEVEN", "_EGGEGE___");
+  options_lv1.set("HOEDANIG", "HOED____");
+  options_lv1.set("KABAAL", "_AB___");
+  options_lv1.set("BOMMELDING", "BOMMEL____");
+  options_lv1.set("LANTERFANTEN", "______FANT__");
+  options_lv1.set("AAIING", "__II__");
+  options_lv1.set("SNEEUWUIL", "____UWU__");
+  options_lv1.set("AMINOZUREN", "A_I_O_U_E_");
+  options_lv1.set("ONENIGHEIDJES", "ONENIGH______");
+  options_lv1.set("EMULGATOR", "____GATOR");
+  options_lv1.set("MODELLERING", "MODE___RING");
+  options_lv1.set("FILODEEG", "FILO____");
+  options_lv1.set("OPSLAGRUIMTE", "____________");
+
+  options_lv2.set("SOJAOLIE", "___AO___");
+  options_lv2.set("HERFSTSTORM", "____STST___");
+  options_lv2.set("KILOLITER", "__LOL____");
+  options_lv2.set("MICROFLORA", "___ROFL___");
+  options_lv2.set("RECRUITER", "___RUIT__");
+  options_lv2.set("TABBAARD", "_ABBA___");
+  options_lv2.set("ZAAIOESTER", "__AIO_____");
+  options_lv2.set("FILMPRODUCENT", "_____________");
+  options_lv2.set("EXTRACTIE", "EXTRA____");
+
+  options_lv3.set("RORSCHACHTEST", "___SCHACHT___");
+  options_lv3.set("APOTHEOSE", "APO______");
+  options_lv3.set("BOTONDERZOEK", "_OTON_______");
+  options_lv3.set("XYLOGRAFIE", "X_________");
+  options_lv3.set("SUMOWORSTELEN", "___OWO_______");
+  options_lv3.set("BĲZĲN", "B_Z_N");
 }
 
 function fetchCafeStatus() {
-  // fetch status
   const script = document.createElement('script');
   script.src = 'https://status.cafe/current-status.js?name=meyergames';
   script.async = true;
   document.getElementById('statuscafe-smalltext').appendChild(script);
-
-  // add reply button
-  // const statuscafe = document.getElementById("statuscafe");
-  // const div = document.createElement('div');
-  // div.align = "right";
-  // div.appendChild(document.createElement('br'));
-  // const a = document.createElement('a');
-  // a.href = "mailto:daniel@meyer.games";
-  // a.textContent = "reply 🗨️";
-  // div.appendChild(a)
-  // statuscafe.appendChild(div)
 }
 
 function _getDailyIndex(maxIndex) {
@@ -60,12 +89,6 @@ function _assignLetterColours(inputs) {
   }
 }
 
-// function _resetLetterColours(inputs) {
-//   for (i = 0; i < inputs.length; i++) {
-//     inputs[i].style = "width: 24px; margin: 4px; text-align: center; text-transform: uppercase; border: 1px solid black;";
-//   }
-// }
-
 function _disableInputs(inputs) {
   const c_inputs = Array.from(inputs);
   for (i = 0; i < inputs.length; i++) {
@@ -82,8 +105,23 @@ function _showVictoryText() {
 
   const p = document.createElement('p');
   p.style = "color: green;"
-  p.textContent = "Correct!";
+  p.textContent = "Correct! ";
   container.appendChild(p);
+
+  const a = document.createElement('a');
+  a.setAttribute("href", "https://www.ecosia.org/search?q=" + puzzleAnswer.toLowerCase() + "+definitie");
+  a.setAttribute("target", "_blank");
+  a.setAttribute("style", "display: inline;");
+  a.textContent = "(zie betekenis)";
+  p.appendChild(a);
+
+  const p2 = document.createElement('p');
+  if (puzzleLevel < PUZZLE_MAX_LEVEL + 1) {
+    p2.textContent = "Level " + puzzleLevel + ":";
+  } else {
+    p2.textContent = "Je hebt de Daily Lingo voor vandaag uitgespeeld :)";
+  }
+  p.appendChild(p2);
 }
 
 function _tryShowRiddleResult() {
@@ -99,7 +137,14 @@ function _tryShowRiddleResult() {
   if (userAnswer.toUpperCase() == puzzleAnswer) {
     _assignLetterColours(inputs);
     _disableInputs(inputs);
-    _showVictoryText();
+    if (puzzleLevel < PUZZLE_MAX_LEVEL) {
+      puzzleLevel++;
+      _showVictoryText();
+      initDailyPuzzle(puzzleLevel);
+    } else {
+      puzzleLevel++;
+      _showVictoryText();
+    }
   } else {
     _assignLetterColours(inputs);
     _disableInputs(inputs);
@@ -107,7 +152,7 @@ function _tryShowRiddleResult() {
   }
 }
 
-function _makeInputResponsive() {
+function makeInputResponsive() {
   const container = document.getElementById("daily-puzzle-content");
 
   // source: https://stackoverflow.com/questions/15595652/focus-next-input-once-reaching-maxlength-value
@@ -142,39 +187,16 @@ function _makeInputResponsive() {
   }
 }
 
-function initDailyPuzzle() {
-  // define all possible riddles
-  const options = new Map();
-  options.set("SOJAOLIE", "___AO___");
-  options.set("HERFSTSTORM", "____STST___");
-  options.set("WEGGEGEVEN", "_EGGEGE___");
-  options.set("HOEDANIG", "HOED____");
-  options.set("KABAAL", "_AB___");
-  options.set("BOMMELDING", "BOMMEL____");
-  options.set("LANTERFANTEN", "______FANT__");
-  options.set("AAIING", "__II__");
-  options.set("SNEEUWUIL", "____UWU__");
-  options.set("AMINOZUREN", "A_I_O_U_E_");
-  options.set("RORSCHACHTEST", "___SCHACHT___");
-  options.set("APOTHEOSE", "APO______");
-  options.set("ONENIGHEIDJES", "ONENIGH______");
-  options.set("KILOLITER", "__LOL____");
-  options.set("MICROFLORA", "___ROFL___");
-  options.set("EMULGATOR", "____GATOR");
-  options.set("RECRUITER", "___RUIT__");
-  options.set("BOTONDERZOEK", "_OTON_______");
-  options.set("XYLOGRAFIE", "X_________");
-  options.set("SUMOWORSTELEN", "___OWO_______");
-  options.set("ĲSTĲD", "_ST_D");
-  options.set("BĲZĲN", "B_Z_N");
-  options.set("MODELLERING", "MODE___RING");
-  options.set("TABBAARD", "_ABBA___");
-  options.set("FILODEEG", "FILO____");
-  options.set("ZAAIOESTER", "__AIO_____");
-  options.set("FILMPRODUCENT", "_____________");
-  options.set("OPSLAGRUIMTE", "____________");
-  options.set("EXTRACTIE", "EXTRA____");
-
+function initDailyPuzzle(level) {
+  var options = options_lv1;
+  switch (level) {
+    case 2:
+      options = options_lv2;
+      break;
+    case 3:
+      options = options_lv3;
+      break;
+  }
   const index = _getDailyIndex(options.size);
   var answer = Array.from(options.keys())[index];
   var hint = options.get(answer);
@@ -183,13 +205,14 @@ function initDailyPuzzle() {
   puzzleProgress = puzzleHint;
 
   _generateNewPuzzleRow(puzzleAnswer, puzzleHint, false);
-  _makeInputResponsive();
 }
 
 function _generateNewPuzzleRow(answer, hint, isRetry) {
   // do all HTML-side stuff
   const container = document.getElementById("daily-puzzle-content");
-  container.appendChild(document.createElement("br"));
+  if (isRetry) {
+    container.appendChild(document.createElement("br"));
+  }
   var giveFocusTo = null;
   for (i = 0; i < answer.length; i++) {
     if (answer[i] == '/') {
