@@ -261,6 +261,12 @@ post a {
     color: var(--colour-link-dark);
 }
 
+.blog-img {
+    width: 70%;
+    border: 1px solid black;
+    image-rendering: auto;
+}
+
 .listtab {
     display: inline-block;
     width: 56px;
